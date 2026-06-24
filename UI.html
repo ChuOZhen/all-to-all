@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FileShift Pro - High-Performance Utility</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-container": "#ebedff",
+                    "tertiary-container": "#c53903",
+                    "on-primary-fixed-variant": "#003cad",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "on-primary-fixed": "#00164d",
+                    "surface-container-highest": "#dae2fd",
+                    "secondary-container": "#d0e1fb",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary": "#9c2a00",
+                    "surface-tint": "#0050e1",
+                    "on-surface-variant": "#424656",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "primary": "#0047c9",
+                    "primary-container": "#005cff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#283044",
+                    "secondary-fixed": "#d3e4fe",
+                    "inverse-primary": "#b5c4ff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "primary-fixed-dim": "#b5c4ff",
+                    "surface": "#faf8ff",
+                    "primary-fixed": "#dce1ff",
+                    "on-background": "#131b2e",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-bright": "#faf8ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d2d9f4",
+                    "on-secondary-container": "#54647a",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "outline-variant": "#c3c5d9",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "on-surface": "#131b2e",
+                    "surface-container": "#eaedff",
+                    "secondary": "#505f76",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "outline": "#737688",
+                    "on-tertiary-container": "#ffe9e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "gutter": "20px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "8px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "code-md": ["JetBrains Mono"],
+                    "label-caps": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "body-sm": ["Geist"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .file-row:hover {
+            background-color: var(--tw-surface-container-high);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm h-16 w-full flex justify-between items-center px-lg fixed top-0 left-0 z-50 md:pl-[280px]">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Converter</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="object-cover w-full h-full" data-alt="A professional headshot of a senior software engineer in a high-tech minimalist office. The lighting is crisp and cool, reflecting a professional utility-chic aesthetic. The subject is wearing a dark, modern tech-wear jacket against a blurred background of glowing server monitors and clean architectural lines. The color palette is dominated by professional blues and slate grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOa80e5g-CM5I11rzRjYYU-cHKZZuJZ-Un2gPi7uFaeZVHw74H64MgcxIZn7S9UL9YgWyYaD2ANpKajPQlSzythZ97AMZX1HPSRpL5IQtekL299YOhYYrub-gDpAvXuIf8N-a98QKLi4W-q7k2iDzwKTZoTH08Eg0IQeIGE0PUrSK-Wxpda_nWyJBW6dcrSk5naKBExKpD1qM9V1shzEw4a-vFm66U_1GEAYLeWN9xs901RuMS_NNn--R9cpAPar207X83Ze1gfJUQ"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline p-md flex flex-col hidden md:flex z-[60]">
+<div class="mb-xl px-xs">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface">FileShift</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Utility-Chic Engine</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Active: Converter -->
+<a class="bg-secondary-container text-on-secondary-container font-bold rounded-lg flex items-center gap-md px-md py-sm scale-95 active:scale-90 transition-transform cursor-pointer" href="#">
+<span class="material-symbols-outlined">transform</span>
+<span class="font-label-caps text-label-caps">Converter</span>
+</a>
+<a class="text-secondary hover:bg-surface-container-high rounded-lg flex items-center gap-md px-md py-sm scale-95 active:scale-90 transition-transform cursor-pointer transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="text-secondary hover:bg-surface-container-high rounded-lg flex items-center gap-md px-md py-sm scale-95 active:scale-90 transition-transform cursor-pointer transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-md">
+<button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-bold shadow-md hover:brightness-110 active:scale-95 transition-all">
+                Upgrade to Pro
+            </button>
+<div class="space-y-base pt-md border-t border-outline-variant">
+<a class="text-secondary hover:bg-surface-container-high rounded-lg flex items-center gap-md px-md py-sm scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+<a class="text-secondary hover:bg-surface-container-high rounded-lg flex items-center gap-md px-md py-sm scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Account</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:pl-64 pt-16 h-screen flex flex-col bg-background">
+<div class="flex-1 p-lg overflow-y-auto custom-scrollbar">
+<div class="max-w-[1000px] mx-auto space-y-xl">
+<!-- Drag and Drop Zone -->
+<section class="relative group cursor-pointer" id="drop-zone">
+<div class="w-full border-2 border-dashed border-primary bg-surface-container-low rounded-xl p-xl text-center hover:bg-primary/5 transition-all flex flex-col items-center justify-center min-h-[240px]">
+<div class="bg-primary/10 p-lg rounded-full mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[48px]">cloud_upload</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Drag &amp; drop files here or <span class="text-primary font-bold">Click to browse</span></h2>
+<p class="text-on-surface-variant font-body-sm mt-xs">Support for PDF, DOCX, JPG, PNG, and more. Max file size: 500MB.</p>
+</div>
+</section>
+<!-- File Queue -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="px-md py-sm bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">File Queue</span>
+<span class="font-label-caps text-label-caps bg-secondary-container text-on-secondary-container px-xs rounded-full">3 Files</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Queue Item 1 -->
+<div class="file-row flex items-center px-md py-md transition-colors gap-md">
+<span class="material-symbols-outlined text-primary">description</span>
+<div class="flex-1 min-w-0">
+<div class="font-code-md text-code-md truncate">annual_report_2023.pdf</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">4.2 MB</div>
+</div>
+<div class="w-32">
+<span class="inline-flex items-center px-xs py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">
+                                    Ready
+                                </span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-on-surface-variant text-[12px] font-medium">To:</span>
+<select class="bg-surface border border-outline-variant rounded px-sm py-1 text-body-sm focus:border-primary focus:ring-0 outline-none">
+<option>PNG</option>
+<option>JPG</option>
+<option>DOCX</option>
+<option>PDF</option>
+</select>
+</div>
+<button class="p-xs hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Queue Item 2 (Active Conversion) -->
+<div class="file-row flex items-center px-md py-md transition-colors gap-md bg-primary/5">
+<span class="material-symbols-outlined text-primary">image</span>
+<div class="flex-1 min-w-0">
+<div class="font-code-md text-code-md truncate">product_shot_01.png</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">12.8 MB</div>
+<div class="mt-xs w-full bg-outline-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[45%] transition-all duration-500"></div>
+</div>
+</div>
+<div class="w-32">
+<span class="inline-flex items-center px-xs py-1 rounded-full bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-tighter">
+                                    Converting 45%
+                                </span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-on-surface-variant text-[12px] font-medium">To:</span>
+<select class="bg-surface-variant border border-outline-variant rounded px-sm py-1 text-body-sm opacity-50 cursor-not-allowed" disabled="">
+<option>JPG</option>
+</select>
+</div>
+<button class="p-xs hover:text-error transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Queue Item 3 (Completed) -->
+<div class="file-row flex items-center px-md py-md transition-colors gap-md">
+<span class="material-symbols-outlined text-tertiary">article</span>
+<div class="flex-1 min-w-0">
+<div class="font-code-md text-code-md truncate">contract_v4_final.docx</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">1.1 MB</div>
+</div>
+<div class="w-32">
+<span class="inline-flex items-center px-xs py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-tighter">
+                                    Completed
+                                </span>
+</div>
+<div class="flex items-center gap-xs">
+<button class="flex items-center gap-xs bg-primary text-on-primary px-sm py-1 rounded font-label-caps text-label-caps hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined !text-[14px]">download</span>
+                                    Download
+                                </button>
+</div>
+<button class="p-xs hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Global Controls Bar -->
+<footer class="bg-surface-container-high border-t border-outline-variant h-20 w-full flex items-center px-xl gap-lg z-40">
+<div class="flex items-center gap-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant whitespace-nowrap">Global Target:</span>
+<select class="bg-surface border border-outline-variant rounded-lg px-md py-sm text-body-md min-w-[120px] focus:border-primary focus:ring-0 outline-none">
+<option>PDF</option>
+<option>DOCX</option>
+<option>JPG</option>
+<option>PNG</option>
+<option>SVG</option>
+<option>HEIC</option>
+</select>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex-1 flex items-center gap-md">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs cursor-pointer">
+<span class="material-symbols-outlined">layers_clear</span>
+                    Clear All
+                </button>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-xl py-md rounded-lg font-bold flex items-center gap-md transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined">sync</span>
+<span>Convert All (2 Files)</span>
+</button>
+</footer>
+</main>
+<!-- Bottom Footer (Semantic from JSON) -->
+<div class="md:hidden fixed bottom-0 w-full bg-surface-container-highest flex justify-around items-center py-sm border-t border-outline-variant z-50">
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">transform</span>
+<span class="text-[10px] font-bold">Converter</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px]">History</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Settings</span>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.getElementById('drop-zone').addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.currentTarget.querySelector('div').classList.add('bg-primary/10', 'scale-[1.01]');
+        });
+
+        document.getElementById('drop-zone').addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            e.currentTarget.querySelector('div').classList.remove('bg-primary/10', 'scale-[1.01]');
+        });
+
+        // Simple mock removal interaction
+        document.querySelectorAll('.file-row button.hover\\:text-error').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const row = e.target.closest('.file-row');
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(20px)';
+                row.style.transition = 'all 0.3s ease';
+                setTimeout(() => row.remove(), 300);
+            });
+        });
+    </script>
+</body></html>

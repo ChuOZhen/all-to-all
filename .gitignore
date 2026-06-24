@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Tauri
+src-tauri/target
+src-tauri/gen
+
+# FFmpeg sidecar binaries — download via scripts/download-ffmpeg.ps1 (Windows)
+# or scripts/download-ffmpeg.sh (Linux/macOS). Do NOT commit real binaries.
+# Placeholder files are tracked for CI builds; real binaries are gitignored.
+src-tauri/binaries/ffmpeg-x86_64-pc-windows-msvc.exe
+src-tauri/binaries/ffmpeg-x86_64-unknown-linux-gnu
+src-tauri/binaries/ffmpeg-x86_64-apple-darwin
+src-tauri/binaries/ffmpeg-aarch64-apple-darwin
